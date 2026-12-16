@@ -296,7 +296,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     }
     content.site ??= {}; content.site.contact ??= {}; content.categories ??= []; content.projects ??= []; content.reels ??= [];
   }
-  $('#loginBtn').onclick = () => { const t = $('#tokenIn').value; if (!t.trim()) return ($('#loginErr').textContent = 'الصق المفتاح الأول'); login(t, $('#rememberIn').checked); };
+  $('#loginBtn').onclick = () => { const t = $('#tokenIn').value; if (!t.trim()) return ($('#loginErr').textContent = 'الصق المفتاح الأول'); if (!/^(github_pat_|ghp_)/.test(t.trim())) return ($('#loginErr').textContent = 'اللي اتلصق مش مفتاح. المفتاح الصح بيبدأ بـ github_pat_ وطوله حوالي 93 حرف.'); login(t, $('#rememberIn').checked); };
   $('#tokenIn').addEventListener('keydown', (e) => e.key === 'Enter' && $('#loginBtn').click());
   $('#logoutBtn').onclick = () => { if (isDirty() && !confirm('فيه تغييرات مش منشورة هتضيع. تخرج برضه؟')) return; localStorage.removeItem(LS + 'token'); sessionStorage.removeItem(LS + 'token'); location.reload(); };
 
