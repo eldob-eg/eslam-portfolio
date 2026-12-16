@@ -1,0 +1,327 @@
+{
+  "site": {
+    "name": "Eslam Elfaramawy",
+    "firstName": "Eslam",
+    "lastName": "Elfaramawy",
+    "logo": "ESLAM",
+    "role": "Photographer & Videographer",
+    "location": "Alexandria, Egypt",
+    "timezone": "Africa/Cairo",
+    "available": true,
+    "availableText": "Available for bookings — 2026",
+    "accent": "#E2361E",
+    "seoDescription": "Eslam Elfaramawy — photographer and videographer based in Alexandria, Egypt. Portraits, events, commercial and fitness films.",
+    "heroImage": "assets/img/p2_5.webp",
+    "heroVideo": "",
+    "showreelUrl": "https://drive.google.com/drive/folders/1R0hc1tHUzpQCVqmzonPD61PBDXXdgwsd?usp=sharing",
+    "intro": "I’m a visual storyteller capturing *authentic moments* — reels, cinematic films and portraits that turn everyday scenes into something people *remember.*",
+    "aboutImage": "assets/img/eslam-portrait.webp",
+    "aboutText": "Based in Alexandria, I’ve been shooting since 2019 — from concert stages and gym floors to quiet studio portraits. I work with artists, coaches, brands and agencies who want visuals that feel real and look premium. Today I also create content as a media assistant at Rehla Marketing Agency.",
+    "experience": [
+      {
+        "role": "Photographer",
+        "place": "Freelance",
+        "years": "2019 — Present"
+      },
+      {
+        "role": "Videographer",
+        "place": "Freelance",
+        "years": "2020 — Present"
+      },
+      {
+        "role": "Media Assistant",
+        "place": "Rehla Marketing Agency",
+        "years": "2023 — Present"
+      }
+    ],
+    "stats": [
+      {
+        "value": 6,
+        "suffix": "+",
+        "label": "Years behind the lens"
+      },
+      {
+        "value": 4,
+        "suffix": "",
+        "label": "Disciplines"
+      },
+      {
+        "value": 7,
+        "suffix": "+",
+        "label": "Featured clients"
+      }
+    ],
+    "services": [
+      {
+        "title": "Portrait Photography",
+        "text": "Personal brand and editorial portraits, styled and lit with intent.",
+        "image": "assets/img/p5_1.webp"
+      },
+      {
+        "title": "Event Coverage",
+        "text": "Concerts, parties and launches — fast, discreet, story-driven.",
+        "image": "assets/img/p9_2.webp"
+      },
+      {
+        "title": "Commercial & Brand",
+        "text": "Campaign imagery for creators, coaches and businesses.",
+        "image": "assets/img/p10_1.webp"
+      },
+      {
+        "title": "Fitness Films",
+        "text": "Training reels and motivational films with weight and energy.",
+        "image": "assets/img/p7_1.webp"
+      },
+      {
+        "title": "Reels & Social",
+        "text": "Short-form cinematic content built for the feed.",
+        "image": "assets/img/p2_3.webp"
+      }
+    ],
+    "contact": {
+      "email": "eslamalfaramawy06@gmail.com",
+      "phone": "01090028288",
+      "whatsapp": "201090028288",
+      "instagram": "eslam_mohamed.3",
+      "ctaTitle": "Let’s create something worth remembering."
+    }
+  },
+  "categories": [
+    {
+      "id": "portrait",
+      "name": "Portrait"
+    },
+    {
+      "id": "event",
+      "name": "Event"
+    },
+    {
+      "id": "commercial",
+      "name": "Commercial"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness"
+    },
+    {
+      "id": "lifestyle",
+      "name": "Lifestyle"
+    }
+  ],
+  "projects": [
+    {
+      "id": "amr-abou-arab",
+      "title": "Amr Abou Arab",
+      "subtitle": "Stage & Boardroom",
+      "category": "portrait",
+      "client": "amrabouarab",
+      "clientUrl": "https://instagram.com/amrabouarab",
+      "year": "2025",
+      "featured": true,
+      "cover": "assets/img/p5_1.webp",
+      "description": "A singer with a soulful voice and a sharp entrepreneur — from releasing “Rohey Lomeih” in 2012 to running a real-estate franchise. This series captures both sides: the stage and the boardroom.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p5_1.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p5_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p6_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p6_3.webp"
+        }
+      ]
+    },
+    {
+      "id": "abdullah-mahdy",
+      "title": "Abdullah Mahdy",
+      "subtitle": "Built in the Iron",
+      "category": "fitness",
+      "client": "abdullah.mahdy._",
+      "clientUrl": "https://instagram.com/abdullah.mahdy._",
+      "year": "2025",
+      "featured": true,
+      "cover": "assets/img/p7_1.webp",
+      "description": "Head trainer at Falcon Gym and founder of Massive Egypt. Motivational films, training tips and lifestyle content built around discipline — shot to feel as heavy as the iron.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p7_1.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p7_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p6_1.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p6_2.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_2.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_8.webp"
+        }
+      ]
+    },
+    {
+      "id": "live-and-loud",
+      "title": "Live & Loud",
+      "subtitle": "Concert nights",
+      "category": "event",
+      "client": "ahmedshebaofficial & yahia_alaa_officiall",
+      "clientUrl": "https://instagram.com/ahmedshebaofficial",
+      "year": "2025",
+      "featured": true,
+      "cover": "assets/img/p9_2.webp",
+      "description": "Smoke, stage lights and crowds. Fast reflexes for the moments that only happen once.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p9_2.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_5.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p9_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p9_1.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p9_3.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_6.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_1.webp"
+        }
+      ]
+    },
+    {
+      "id": "ahmed-elkass",
+      "title": "Ahmed El Kass",
+      "subtitle": "Studio conversations",
+      "category": "portrait",
+      "client": "ahmedelkasss_official",
+      "clientUrl": "https://instagram.com/ahmedelkasss_official",
+      "year": "2024",
+      "featured": true,
+      "cover": "assets/img/p8_1.webp",
+      "description": "A clean, minimal studio set — soft daylight, neutral tones and two chairs for a conversation-style shoot.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p8_1.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p8_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p10_2.webp"
+        }
+      ]
+    },
+    {
+      "id": "mahmoud-abdalkader",
+      "title": "Mahmoud Abdalkader",
+      "subtitle": "Brand portrait",
+      "category": "commercial",
+      "client": "mahmoudabdalkader",
+      "clientUrl": "https://instagram.com/mahmoudabdalkader",
+      "year": "2025",
+      "featured": false,
+      "cover": "assets/img/p10_0.webp",
+      "description": "Personal-brand portraits — warm interiors, leather and a relaxed, confident pose.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p10_0.webp"
+        }
+      ]
+    },
+    {
+      "id": "moujeeb-al-rahman",
+      "title": "Moujeeb Al-Rahman",
+      "subtitle": "Candid commercial",
+      "category": "commercial",
+      "client": "Moujeeb Al-Rahman",
+      "clientUrl": "",
+      "year": "2024",
+      "featured": false,
+      "cover": "assets/img/p10_1.webp",
+      "description": "Candid, playful commercial portraits with natural light and real expression.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p10_1.webp"
+        }
+      ]
+    },
+    {
+      "id": "moments",
+      "title": "Moments",
+      "subtitle": "Selected frames",
+      "category": "lifestyle",
+      "client": "Various",
+      "clientUrl": "",
+      "year": "2025",
+      "featured": false,
+      "cover": "assets/img/p2_3.webp",
+      "description": "Frames from the road — events, ceremonies and people in between the big shots.",
+      "media": [
+        {
+          "type": "image",
+          "src": "assets/img/p2_3.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_7.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_10.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_9.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_4.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_0.webp"
+        },
+        {
+          "type": "image",
+          "src": "assets/img/p2_11.webp"
+        }
+      ]
+    }
+  ]
+}

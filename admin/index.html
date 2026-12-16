@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0c0c0c">
+<title>لوحة التحكم — Portfolio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23E2361E'/%3E%3Cpath d='M20 24h24M20 32h24M20 40h14' stroke='white' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Cairo";src:url(../assets/fonts/cairo-ar.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E,U+0660-0669}
+@font-face{font-family:"Cairo";src:url(../assets/fonts/cairo-lat.woff2) format("woff2");font-weight:200 1000;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
+:root{--bg:#0c0c0c;--card:#161616;--card2:#1e1e1e;--line:#2a2a2a;--fg:#f1ede6;--mute:#9a958d;--accent:#E2361E;--ok:#2fbf71;--warn:#f0b429;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--fg);font-family:"Cairo",system-ui,sans-serif;font-size:15px;line-height:1.6;min-height:100svh;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:inherit}
+.hide{display:none!important}
+.ltr{direction:ltr;text-align:left}
+/* login */
+.login{min-height:100svh;display:grid;place-items:center;padding:24px}
+.login__box{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.login h1{font-size:26px;font-weight:800;margin-bottom:4px}
+.login p.sub{color:var(--mute);margin-bottom:22px}
+.steps{background:var(--card2);border-radius:14px;padding:14px 16px;margin:18px 0;font-size:13.5px;color:var(--mute)}
+.steps summary{cursor:pointer;color:var(--fg);font-weight:700}
+.steps ol{padding-right:20px;margin-top:10px}
+.steps li{margin-bottom:6px}
+.steps b{color:var(--fg)}
+.steps a{color:var(--accent)}
+/* fields */
+label.f{display:block;margin-bottom:14px}
+label.f>span{display:block;font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:600}
+.in,select.in,textarea.in{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s}
+.in:focus{border-color:var(--accent)}
+textarea.in{min-height:110px;resize:vertical;line-height:1.7}
+.hint{font-size:12px;color:var(--mute);margin-top:6px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-weight:700;font-size:14px;transition:transform .15s,background .2s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn--p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn--ghost{background:transparent}
+.btn--danger{color:#ff6b5b;border-color:#3a1d1a;background:#1d1210}
+.btn--sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.btn--block{width:100%}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.icon-btn{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--card2);border:1px solid var(--line);font-size:16px;flex:0 0 auto}
+.err{color:#ff6b5b;font-size:13px;margin-top:10px;min-height:1em}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px;cursor:pointer}
+.switch input{display:none}
+.switch i{width:46px;height:26px;border-radius:99px;background:#3a3a3a;position:relative;transition:background .2s;flex:0 0 auto}
+.switch i::after{content:"";position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+.switch input:checked+i{background:var(--ok)}
+.switch input:checked+i::after{transform:translateX(-20px)}
+/* app */
+.top{position:sticky;top:0;z-index:20;background:rgba(12,12,12,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.top h1{font-size:17px;font-weight:800;flex:1;display:flex;align-items:center;gap:8px}
+.top h1 small{font-size:12px;color:var(--mute);font-weight:500}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--accent);display:inline-block}
+.badge{background:#fff;color:var(--accent);border-radius:99px;padding:0 7px;font-size:12px;min-width:20px;text-align:center}
+.tabs{display:flex;gap:6px;padding:12px 18px;overflow-x:auto;scrollbar-width:none;position:sticky;top:63px;z-index:15;background:var(--bg)}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:9px 16px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;font-weight:700;font-size:14px;color:var(--mute)}
+.tab.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px}
+.card h2{font-size:17px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h2 small{font-size:12px;color:var(--mute);font-weight:500}
+/* project list */
+.plist{display:grid;gap:10px}
+.pitem{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
+.pitem.is-hidden{opacity:.5}
+.pitem img{width:62px;height:76px;border-radius:10px;object-fit:cover;background:var(--card2);flex:0 0 auto}
+.pitem__b{flex:1;min-width:0}
+.pitem__t{font-weight:800;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pitem__m{font-size:12.5px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card2);border:1px solid var(--line);padding:0 8px;border-radius:99px}
+.chip--star{color:var(--warn);border-color:#4a3a10}
+.pitem__a{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ord{display:flex;flex-direction:column;gap:4px}
+.ord .icon-btn{width:30px;height:30px;font-size:13px}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.19,1,.22,1);overscroll-behavior:contain}
+.sheet.on{transform:none}
+.sheet__top{position:sticky;top:0;z-index:2;background:rgba(12,12,12,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 18px;padding-top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:10px}
+.sheet__top h3{flex:1;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet__body{max-width:820px;margin:0 auto;padding:18px 18px 120px}
+/* media grid */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.mi{position:relative;border-radius:12px;overflow:hidden;background:var(--card2);border:2px solid transparent;aspect-ratio:3/4}
+.mi.cover{border-color:var(--accent)}
+.mi img{width:100%;height:100%;object-fit:cover;display:block}
+.mi__vid{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;text-align:center;font-size:12px;color:var(--mute);word-break:break-all}
+.mi__vid b{font-size:28px;color:var(--fg)}
+.mi__tag{position:absolute;top:6px;right:6px;background:var(--accent);color:#fff;font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700}
+.mi__new{position:absolute;top:6px;left:6px;background:var(--warn);color:#000;font-size:11px;padding:1px 8px;border-radius:99px;font-weight:700}
+.mi__bar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;gap:4px;padding:6px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.mi__bar button{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:13px;color:#fff;backdrop-filter:blur(6px)}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.imgfield{display:flex;gap:12px;align-items:center}
+.imgfield img{width:84px;height:104px;object-fit:cover;border-radius:10px;background:var(--card2);flex:0 0 auto}
+.imgfield .btns{display:flex;flex-direction:column;gap:6px}
+/* list editor */
+.li-ed{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}
+.li-ed__h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-weight:800;font-size:13px;color:var(--mute)}
+.li-ed__h div{display:flex;gap:6px}
+.li-ed .in{background:var(--card)}
+/* modal */
+.modal{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.modal__box{width:100%;max-width:640px;max-height:86svh;overflow-y:auto;background:var(--card);border-radius:22px 22px 0 0;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .3s}
+.modal.on .modal__box{transform:none}
+.modal__box h3{font-size:17px;font-weight:800;margin-bottom:14px}
+@media(min-width:700px){.modal{align-items:center}.modal__box{border-radius:22px}}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.lib button{aspect-ratio:3/4;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0}
+.lib button:hover,.lib button:focus{border-color:var(--accent)}
+.lib img{width:100%;height:100%;object-fit:cover;display:block}
+/* publish bar */
+.pubbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:820px;margin:0 auto;background:var(--fg);color:var(--bg);border-radius:18px;padding:10px 10px 10px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.5);transform:translateY(150%);transition:transform .4s cubic-bezier(.19,1,.22,1)}
+.pubbar.on{transform:none}
+.pubbar p{flex:1;font-weight:700;font-size:14px;line-height:1.35}
+.pubbar p small{display:block;font-weight:500;font-size:12px;opacity:.65}
+.toast{position:fixed;top:calc(16px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-150%);z-index:90;background:var(--card2);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-weight:700;transition:transform .4s cubic-bezier(.19,1,.22,1);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+.toast.ok{border-color:var(--ok)}.toast.bad{border-color:#ff6b5b}
+.progress{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.color{display:flex;gap:10px;align-items:center}
+.color input[type=color]{width:52px;height:46px;border:1px solid var(--line);border-radius:12px;background:var(--card2);padding:4px}
+.swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatches button{width:30px;height:30px;border-radius:50%;border:2px solid var(--line)}
+.empty{text-align:center;color:var(--mute);padding:40px 10px}
+.sp{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.pitem__a .btn span{display:none}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="loginView">
+  <div class="login__box">
+    <h1><span class="dot"></span> لوحة التحكم</h1>
+    <p class="sub">ادخل مفتاح GitHub عشان تقدر تعدّل الموقع وتنشر التغييرات.</p>
+    <label class="f"><span>مفتاح الدخول (GitHub Token)</span><input class="in ltr" id="tokenIn" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+    <label class="switch"><span>افتكرني على الجهاز ده</span><input type="checkbox" id="rememberIn" checked><i></i></label>
+    <button class="btn btn--p btn--block" id="loginBtn">دخول</button>
+    <p class="err" id="loginErr"></p>
+    <details class="steps">
+      <summary>إزاي أعمل المفتاح؟ (مرة واحدة بس)</summary>
+      <ol>
+        <li>افتح <a id="patLink" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">صفحة إنشاء التوكن على GitHub</a> وانت عامل تسجيل دخول.</li>
+        <li><b>Token name</b>: اكتب أي اسم، مثلاً <b>portfolio-admin</b>.</li>
+        <li><b>Expiration</b>: اختار مدة طويلة، زي <b>1 year</b>.</li>
+        <li><b>Repository access</b> ← <b>Only select repositories</b> ← اختار <b id="repoName">الريبو</b>.</li>
+        <li><b>Permissions</b> ← <b>Contents</b> ← <b>Read and write</b>.</li>
+        <li>دوس <b>Generate token</b>، انسخ المفتاح، والصقه هنا.</li>
+      </ol>
+      <p style="margin-top:8px">المفتاح بيتحفظ على جهازك بس، ومحدش يقدر يعدّل الموقع من غيره.</p>
+    </details>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="appView" class="hide">
+  <header class="top">
+    <h1><span class="dot"></span> لوحة التحكم <small id="repoLabel"></small></h1>
+    <a class="btn btn--sm" id="viewSite" target="_blank" rel="noopener">الموقع ↗</a>
+    <button class="icon-btn" id="logoutBtn" title="خروج">⎋</button>
+  </header>
+  <nav class="tabs" id="tabs">
+    <button class="tab on" data-tab="projects">المشاريع</button>
+    <button class="tab" data-tab="general">الصفحة الرئيسية</button>
+    <button class="tab" data-tab="about">عنّي والخدمات</button>
+    <button class="tab" data-tab="contact">التواصل</button>
+    <button class="tab" data-tab="cats">التصنيفات</button>
+    <button class="tab" data-tab="design">الألوان و SEO</button>
+  </nav>
+  <main id="main"></main>
+</div>
+
+<!-- PROJECT SHEET -->
+<div class="sheet" id="sheet">
+  <div class="sheet__top">
+    <button class="icon-btn" id="sheetBack">→</button>
+    <h3 id="sheetTitle">مشروع</h3>
+    <button class="btn btn--sm btn--p" id="sheetDone">تمام</button>
+  </div>
+  <div class="sheet__body" id="sheetBody"></div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal"><div class="modal__box" id="modalBox"></div></div>
+
+<!-- PUBLISH BAR -->
+<div class="pubbar" id="pubbar">
+  <p id="pubText">فيه تغييرات مش منشورة<small>اضغط نشر عشان تظهر على الموقع</small></p>
+  <button class="btn btn--sm btn--ghost" id="discardBtn" style="color:inherit;border-color:rgba(0,0,0,.15)">تراجع</button>
+  <button class="btn btn--p" id="publishBtn">نشر <span class="badge" id="pubCount">0</span></button>
+</div>
+
+<div class="toast" id="toast"></div>
+<input type="file" id="fileImg" accept="image/*" multiple class="hide">
+<input type="file" id="fileVid" accept="video/mp4,video/webm,video/quicktime" class="hide">
+
+<script src="config.js"></script>
+<script>
+(() => {
+  /* ======================= config ======================= */
+  const CFG = Object.assign({ owner: '', repo: '', branch: 'main', base: '' }, window.ADMIN_CONFIG || {});
+  if (!CFG.owner) {
+    const host = location.hostname.split('.');
+    CFG.owner = host[0];
+    const seg = location.pathname.split('/').filter(Boolean);
+    CFG.repo = seg.length > 1 && seg[0] !== 'admin' ? seg[0] : `${CFG.owner}.github.io`;
+  }
+  const BASE = CFG.base ? CFG.base.replace(/\/?$/, '/') : '';
+  const API = 'https://api.github.com';
+  const SITE_URL = new URL('../', location.href).href;
+  const RAW = (p) => `https://raw.githubusercontent.com/${CFG.owner}/${CFG.repo}/${CFG.branch}/${BASE}${p}`;
+  const LS = 'pf_admin_';
+
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const slug = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g, '').trim().replace(/[\s_]+/g, '-').replace(/-+/g, '-').slice(0, 48);
+  const uid = () => Math.random().toString(36).slice(2, 7);
+
+  $('#repoName').textContent = `${CFG.owner}/${CFG.repo}`;
+  $('#repoLabel').textContent = `${CFG.owner}/${CFG.repo}`;
+  $('#viewSite').href = SITE_URL;
+
+  let TOKEN = null, content = null, original = null, headSha = null;
+  const pending = new Map(); // path -> {blob, url, size}
+  let tab = 'projects';
+
+  /* ======================= utils ======================= */
+  function toast(msg, kind = '') {
+    const t = $('#toast'); t.textContent = msg; t.className = 'toast on ' + kind;
+    clearTimeout(toast._t); toast._t = setTimeout(() => (t.className = 'toast ' + kind), 3200);
+  }
+  async function gh(path, opts = {}) {
+    const r = await fetch(API + path, {
+      ...opts,
+      headers: { Authorization: `Bearer ${TOKEN}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
+    });
+    if (!r.ok) {
+      let m = ''; try { m = (await r.json()).message; } catch (e) {}
+      const err = new Error(m || r.statusText); err.status = r.status; throw err;
+    }
+    const ct = r.headers.get('content-type') || '';
+    return ct.includes('json') ? r.json() : r.text();
+  }
+  const src = (p) => (!p ? '' : pending.has(p) ? pending.get(p).url : /^https?:|^data:|^blob:/.test(p) ? p : RAW(p));
+  const getPath = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
+  const setPath = (obj, path, val) => { const ks = path.split('.'); const last = ks.pop(); const t = ks.reduce((o, k) => (o[k] ??= /^\d+$/.test(k) ? [] : {}), obj); t[last] = val; };
+
+  /* ======================= auth ======================= */
+  async function login(tok, remember) {
+    TOKEN = tok.trim();
+    const err = $('#loginErr'); err.textContent = '';
+    const b = $('#loginBtn'); b.innerHTML = '<span class="sp"></span>'; b.disabled = true;
+    try {
+      const repo = await gh(`/repos/${CFG.owner}/${CFG.repo}`);
+      if (repo.permissions && repo.permissions.push === false) throw Object.assign(new Error('no push'), { status: 403 });
+      CFG.branch = CFG.branch || repo.default_branch;
+      if (remember) localStorage.setItem(LS + 'token', TOKEN); else sessionStorage.setItem(LS + 'token', TOKEN);
+      await loadContent();
+      $('#loginView').classList.add('hide'); $('#appView').classList.remove('hide');
+      render();
+    } catch (e) {
+      TOKEN = null; localStorage.removeItem(LS + 'token'); sessionStorage.removeItem(LS + 'token');
+      err.textContent = e.status === 401 ? 'المفتاح غلط أو منتهي. اعمل مفتاح جديد.' : e.status === 404 ? `المفتاح مش واصل للريبو ${CFG.owner}/${CFG.repo}. اتأكد إنك اخترته في Repository access.` : e.status === 403 ? 'المفتاح محتاج صلاحية Contents: Read and write.' : 'حصلت مشكلة: ' + e.message;
+    } finally { b.textContent = 'دخول'; b.disabled = false; }
+  }
+  async function loadContent() {
+    const ref = await gh(`/repos/${CFG.owner}/${CFG.repo}/git/ref/heads/${CFG.branch}`);
+    headSha = ref.object.sha;
+    const raw = await gh(`/repos/${CFG.owner}/${CFG.repo}/contents/${BASE}content.json?ref=${headSha}`, { headers: { Accept: 'application/vnd.github.raw+json' } });
+    original = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    content = clone(original);
+    const draft = localStorage.getItem(LS + 'draft');
+    if (draft) {
+      try {
+        const d = JSON.parse(draft);
+        if (d.head === headSha && JSON.stringify(d.content) !== JSON.stringify(original) && confirm('فيه تعديلات محفوظة من قبل ومتنشرتش. تحب ترجعها؟')) content = d.content;
+        else localStorage.removeItem(LS + 'draft');
+      } catch (e) {}
+    }
+    content.site ??= {}; content.site.contact ??= {}; content.categories ??= []; content.projects ??= [];
+  }
+  $('#loginBtn').onclick = () => { const t = $('#tokenIn').value; if (!t.trim()) return ($('#loginErr').textContent = 'الصق المفتاح الأول'); login(t, $('#rememberIn').checked); };
+  $('#tokenIn').addEventListener('keydown', (e) => e.key === 'Enter' && $('#loginBtn').click());
+  $('#logoutBtn').onclick = () => { if (isDirty() && !confirm('فيه تغييرات مش منشورة هتضيع. تخرج برضه؟')) return; localStorage.removeItem(LS + 'token'); sessionStorage.removeItem(LS + 'token'); location.reload(); };
+
+  /* ======================= dirty state ======================= */
+  function changeCount() {
+    if (!content) return 0;
+    let n = pending.size;
+    const a = content, b = original;
+    if (JSON.stringify(a.site) !== JSON.stringify(b.site)) n++;
+    if (JSON.stringify(a.categories) !== JSON.stringify(b.categories)) n++;
+    const om = new Map((b.projects || []).map((p) => [p.id, JSON.stringify(p)]));
+    a.projects.forEach((p) => { if (om.get(p.id) !== JSON.stringify(p)) n++; om.delete(p.id); });
+    n += om.size;
+    if (a.projects.map((p) => p.id).join() !== (b.projects || []).map((p) => p.id).filter((id) => a.projects.some((p) => p.id === id)).join()) n++;
+    return n;
+  }
+  const isDirty = () => changeCount() > 0;
+  function changed() {
+    const n = changeCount();
+    $('#pubCount').textContent = n;
+    $('#pubbar').classList.toggle('on', n > 0);
+    try { if (n) localStorage.setItem(LS + 'draft', JSON.stringify({ head: headSha, content })); else localStorage.removeItem(LS + 'draft'); } catch (e) {}
+  }
+  addEventListener('beforeunload', (e) => { if (isDirty()) { e.preventDefault(); e.returnValue = ''; } });
+  $('#discardBtn').onclick = () => {
+    if (!confirm('ترجع كل التعديلات اللي مش منشورة؟')) return;
+    content = clone(original); pending.forEach((v) => URL.revokeObjectURL(v.url)); pending.clear();
+    closeSheet(); render(); changed(); toast('رجعت كل حاجة زي ما كانت');
+  };
+
+  /* ======================= uploads ======================= */
+  async function processImage(file) {
+    const MAX = 2000;
+    let bmp;
+    try { bmp = await createImageBitmap(file); } catch (e) {
+      bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    }
+    const w = bmp.width, h = bmp.height, s = Math.min(1, MAX / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    let blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.82));
+    let ext = 'webp';
+    if (!blob || blob.type !== 'image/webp') { blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.86)); ext = 'jpg'; }
+    return { blob, ext };
+  }
+  function addPending(blob, ext, hint) {
+    const path = `assets/uploads/${slug(hint) || 'img'}-${Date.now().toString(36)}${uid()}.${ext}`;
+    pending.set(path, { blob, url: URL.createObjectURL(blob), size: blob.size });
+    return path;
+  }
+  function pickImages(multiple, hint) {
+    return new Promise((resolve) => {
+      const inp = $('#fileImg'); inp.multiple = multiple; inp.value = '';
+      inp.onchange = async () => {
+        const files = [...inp.files]; if (!files.length) return resolve([]);
+        toast(`بجهّز ${files.length} صورة...`);
+        const out = [];
+        for (const f of files) {
+          try { const { blob, ext } = await processImage(f); out.push(addPending(blob, ext, hint)); }
+          catch (e) { toast('صورة مش مدعومة: ' + f.name, 'bad'); }
+        }
+        resolve(out);
+      };
+      inp.click();
+    });
+  }
+  function pickVideo(hint) {
+    return new Promise((resolve) => {
+      const inp = $('#fileVid'); inp.value = '';
+      inp.onchange = () => {
+        const f = inp.files[0]; if (!f) return resolve(null);
+        if (f.size > 45 * 1024 * 1024) { alert('الفيديو أكبر من 45MB. GitHub مش بيقبل ملفات كبيرة.\nارفعه على YouTube أو Vimeo أو Drive، وحط اللينك بدل الملف.'); return resolve(null); }
+        const ext = (f.name.split('.').pop() || 'mp4').toLowerCase();
+        resolve(addPending(f, ext === 'mov' ? 'mov' : ext, hint));
+      };
+      inp.click();
+    });
+  }
+  function allImages() {
+    const set = new Set();
+    const s = content.site;
+    [s.heroImage, s.aboutImage, ...(s.services || []).map((x) => x.image)].forEach((p) => p && set.add(p));
+    content.projects.forEach((p) => { p.cover && set.add(p.cover); (p.media || []).forEach((m) => m.type === 'image' && set.add(m.src)); });
+    pending.forEach((v, k) => !/\.(mp4|webm|mov)$/.test(k) && set.add(k));
+    return [...set];
+  }
+  function libraryPicker() {
+    return new Promise((resolve) => {
+      openModal(`<h3>اختار صورة من صورك</h3><div class="lib">${allImages().map((p) => `<button data-p="${esc(p)}"><img src="${esc(src(p))}" loading="lazy"></button>`).join('')}</div><div class="addrow"><button class="btn btn--block" data-x>إلغاء</button></div>`);
+      $('#modalBox').onclick = (e) => {
+        const b = e.target.closest('[data-p]'); if (b) { closeModal(); resolve(b.dataset.p); }
+        if (e.target.closest('[data-x]')) { closeModal(); resolve(null); }
+      };
+    });
+  }
+  function openModal(html) { $('#modalBox').innerHTML = html; $('#modal').classList.add('on'); }
+  function closeModal() { $('#modal').classList.remove('on'); }
+  $('#modal').addEventListener('click', (e) => e.target.id === 'modal' && closeModal());
+
+  /* ======================= generic field helpers ======================= */
+  const field = (label, path, opts = {}) => {
+    const v = getPath(content, path) ?? '';
+    const cls = opts.ltr ? 'in ltr' : 'in';
+    const input = opts.area ? `<textarea class="${cls}" data-bind="${path}" rows="${opts.rows || 4}" placeholder="${esc(opts.ph || '')}">${esc(v)}</textarea>`
+      : `<input class="${cls}" data-bind="${path}" type="${opts.type || 'text'}" value="${esc(v)}" placeholder="${esc(opts.ph || '')}"${opts.type === 'number' ? ' inputmode="numeric"' : ''}>`;
+    return `<label class="f"><span>${label}</span>${input}${opts.hint ? `<p class="hint">${opts.hint}</p>` : ''}</label>`;
+  };
+  const toggle = (label, path) => `<label class="switch"><span>${label}</span><input type="checkbox" data-bind="${path}" ${getPath(content, path) ? 'checked' : ''}><i></i></label>`;
+  const imgField = (label, path) => `<div class="f" style="margin-bottom:16px"><span style="display:block;font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:600">${label}</span>
+    <div class="imgfield"><img src="${esc(src(getPath(content, path)))}" alt=""><div class="btns">
+      <button class="btn btn--sm" data-upload="${path}">⬆︎ رفع صورة جديدة</button>
+      <button class="btn btn--sm" data-lib="${path}">🖼 اختار من صورك</button>
+    </div></div></div>`;
+  function bindInputs(root) {
+    $$('[data-bind]', root).forEach((el) => {
+      const ev = el.type === 'checkbox' ? 'change' : 'input';
+      el.addEventListener(ev, () => {
+        let v = el.type === 'checkbox' ? el.checked : el.value;
+        if (el.type === 'number') v = el.value === '' ? '' : +el.value;
+        setPath(content, el.dataset.bind, v);
+        if (el.dataset.after) handlers[el.dataset.after]?.(el);
+        changed();
+      });
+    });
+    $$('[data-upload]', root).forEach((b) => b.addEventListener('click', async () => {
+      const [p] = await pickImages(false, b.dataset.upload.split('.').pop()); if (!p) return;
+      setPath(content, b.dataset.upload, p); changed(); rerender();
+    }));
+    $$('[data-lib]', root).forEach((b) => b.addEventListener('click', async () => {
+      const p = await libraryPicker(); if (!p) return; setPath(content, b.dataset.lib, p); changed(); rerender();
+    }));
+  }
+  const handlers = {};
+  let rerender = () => render();
+
+  /* ======================= list editor (services / experience / stats) ======================= */
+  function listEditor(path, title, fields, blank, addLabel) {
+    const arr = getPath(content, path) || [];
+    return `<div class="card"><h2>${title}<small>${arr.length} عنصر</small></h2>
+      ${arr.map((it, i) => `<div class="li-ed"><div class="li-ed__h"><span>#${i + 1}</span><div>
+        <button class="icon-btn" data-lmove="${path}|${i}|-1" title="لفوق">↑</button>
+        <button class="icon-btn" data-lmove="${path}|${i}|1" title="لتحت">↓</button>
+        <button class="icon-btn" data-ldel="${path}|${i}" title="حذف" style="color:#ff6b5b">🗑</button></div></div>
+        ${fields.map((f) => f.img ? imgField(f.label, `${path}.${i}.${f.key}`) : field(f.label, `${path}.${i}.${f.key}`, f)).join('')}
+      </div>`).join('')}
+      <button class="btn btn--block" data-ladd="${path}" data-blank='${esc(JSON.stringify(blank))}'>＋ ${addLabel}</button></div>`;
+  }
+  function bindLists(root) {
+    $$('[data-lmove]', root).forEach((b) => b.onclick = () => {
+      const [p, i, d] = b.dataset.lmove.split('|'); const a = getPath(content, p); const j = +i + +d;
+      if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed(); rerender();
+    });
+    $$('[data-ldel]', root).forEach((b) => b.onclick = () => {
+      const [p, i] = b.dataset.ldel.split('|'); if (!confirm('تمسح العنصر ده؟')) return;
+      getPath(content, p).splice(+i, 1); changed(); rerender();
+    });
+    $$('[data-ladd]', root).forEach((b) => b.onclick = () => {
+      const p = b.dataset.ladd; if (!getPath(content, p)) setPath(content, p, []);
+      getPath(content, p).push(JSON.parse(b.dataset.blank)); changed(); rerender();
+    });
+  }
+
+  /* ======================= tabs ======================= */
+  $('#tabs').addEventListener('click', (e) => {
+    const t = e.target.closest('.tab'); if (!t) return;
+    tab = t.dataset.tab; $$('.tab').forEach((x) => x.classList.toggle('on', x === t)); render(); scrollTo(0, 0);
+  });
+  const catName = (id) => (content.categories.find((c) => c.id === id) || {}).name || 'بدون تصنيف';
+
+  function render() {
+    rerender = render;
+    const m = $('#main');
+    const views = { projects: vProjects, general: vGeneral, about: vAbout, contact: vContact, cats: vCats, design: vDesign };
+    m.innerHTML = views[tab]();
+    bindInputs(m); bindLists(m); (binders[tab] || (() => {}))(m);
+    changed();
+  }
+  const binders = {};
+
+  /* ---- projects ---- */
+  function vProjects() {
+    const P = content.projects;
+    return `<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div><b style="font-size:17px">مشاريعك</b><p class="hint" style="margin:0">${P.length} مشروع — الترتيب هنا هو ترتيبهم على الموقع</p></div>
+        <button class="btn btn--p" id="addProject">＋ مشروع جديد</button></div>
+      <div class="plist">${P.map((p, i) => `
+        <div class="pitem${p.hidden ? ' is-hidden' : ''}">
+          <div class="ord"><button class="icon-btn" data-pmove="${i}|-1">↑</button><button class="icon-btn" data-pmove="${i}|1">↓</button></div>
+          <img src="${esc(src(p.cover))}" alt="" loading="lazy">
+          <div class="pitem__b"><div class="pitem__t">${esc(p.title || 'بدون اسم')}</div>
+            <div class="pitem__m"><span class="chip">${esc(catName(p.category))}</span><span>${esc(p.year || '')}</span><span>${(p.media || []).length} ملف</span>
+            ${p.featured ? '<span class="chip chip--star">★ مميز</span>' : ''}${p.hidden ? '<span class="chip">مخفي</span>' : ''}</div></div>
+          <div class="pitem__a"><button class="btn btn--sm" data-pedit="${i}">✎ <span>تعديل</span></button></div>
+        </div>`).join('') || '<p class="empty">مفيش مشاريع لسه — دوس "مشروع جديد"</p>'}</div>`;
+  }
+  binders.projects = (m) => {
+    $('#addProject', m).onclick = () => {
+      const p = { id: 'project-' + uid(), title: '', subtitle: '', category: content.categories[0]?.id || '', client: '', clientUrl: '', year: String(new Date().getFullYear()), featured: false, hidden: false, cover: '', description: '', media: [] };
+      content.projects.unshift(p); changed(); openProject(p, true);
+    };
+    $$('[data-pedit]', m).forEach((b) => b.onclick = () => openProject(content.projects[+b.dataset.pedit]));
+    $$('[data-pmove]', m).forEach((b) => b.onclick = () => {
+      const [i, d] = b.dataset.pmove.split('|').map(Number); const a = content.projects; const j = i + d;
+      if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed(); render();
+    });
+  };
+
+  /* ---- project sheet ---- */
+  let curP = null, isNew = false;
+  function openProject(p, fresh = false) { curP = p; isNew = fresh; renderSheet(); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; document.body.style.overflow = 'hidden'; }
+  function closeSheet() {
+    if (curP && isNew && !curP.title && !(curP.media || []).length) { content.projects = content.projects.filter((x) => x !== curP); }
+    if (curP && curP.title && curP.id.startsWith('project-') && !original.projects?.some((o) => o.id === curP.id)) {
+      const s = slug(curP.title); if (s && !content.projects.some((x) => x !== curP && x.id === s)) curP.id = s;
+    }
+    $('#sheet').classList.remove('on'); document.body.style.overflow = ''; curP = null; render();
+  }
+  $('#sheetBack').onclick = closeSheet; $('#sheetDone').onclick = closeSheet;
+  function renderSheet() {
+    const p = curP, idx = content.projects.indexOf(p), path = `projects.${idx}`;
+    rerender = renderSheet;
+    $('#sheetTitle').textContent = p.title || 'مشروع جديد';
+    const media = p.media || (p.media = []);
+    $('#sheetBody').innerHTML = `
+      <div class="card"><h2>معلومات المشروع</h2>
+        ${field('اسم المشروع *', path + '.title', { ph: 'مثلاً: Amr Abou Arab', ltr: true })}
+        ${field('وصف قصير (تحت الاسم)', path + '.subtitle', { ph: 'Stage & Boardroom', ltr: true })}
+        <div class="row2">
+          <label class="f"><span>التصنيف</span><select class="in" data-bind="${path}.category">${content.categories.map((c) => `<option value="${esc(c.id)}" ${c.id === p.category ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+          ${field('السنة', path + '.year', { ltr: true, ph: '2026' })}
+        </div>
+        <div class="row2">
+          ${field('العميل', path + '.client', { ltr: true, ph: 'اسم العميل أو حسابه' })}
+          ${field('لينك العميل', path + '.clientUrl', { ltr: true, ph: 'https://instagram.com/...' })}
+        </div>
+        ${field('الوصف', path + '.description', { area: true, ltr: true, rows: 5, hint: 'بيظهر في صفحة المشروع. يفضّل بالإنجليزي عشان الموقع عالمي.' })}
+        ${toggle('★ مشروع مميز (يظهر في Selected Work فوق)', path + '.featured')}
+        ${toggle('إخفاء المشروع من الموقع', path + '.hidden')}
+      </div>
+      <div class="card"><h2>الصور والفيديوهات<small>${media.length} ملف — دوس ★ عشان تخليها الغلاف</small></h2>
+        <div class="mgrid">${media.map((m, i) => `
+          <div class="mi${m.src === p.cover ? ' cover' : ''}">
+            ${m.type === 'image' ? `<img src="${esc(src(m.src))}" loading="lazy">` : `<div class="mi__vid"><b>▶</b>${esc(m.src.replace(/^https?:\/\/(www\.)?/, '').slice(0, 40))}</div>`}
+            ${m.src === p.cover ? '<span class="mi__tag">الغلاف</span>' : ''}${pending.has(m.src) ? '<span class="mi__new">جديد</span>' : ''}
+            <div class="mi__bar">
+              <button data-mmove="${i}|1" title="بعد">←</button>
+              ${m.type === 'image' ? `<button data-mcover="${i}" title="خليها الغلاف">★</button>` : '<span></span>'}
+              <button data-mdel="${i}" title="حذف">🗑</button>
+              <button data-mmove="${i}|-1" title="قبل">→</button>
+            </div>
+          </div>`).join('')}</div>
+        ${!media.length ? '<p class="empty" style="padding:20px">ضيف صور أو فيديوهات للمشروع</p>' : ''}
+        <div class="addrow">
+          <button class="btn btn--p" id="addImgs">＋ صور</button>
+          <button class="btn" id="addLink">＋ لينك فيديو</button>
+          <button class="btn" id="addVid">＋ ملف فيديو</button>
+        </div>
+        <p class="hint">الصور بتتصغّر وتتضغط لوحدها قبل الرفع. للفيديوهات الأفضل تحط لينك YouTube أو Vimeo أو Drive أو Instagram Reel.</p>
+      </div>
+      <div class="card"><button class="btn btn--danger btn--block" id="delProject">🗑 امسح المشروع ده</button></div>`;
+    const body = $('#sheetBody');
+    bindInputs(body);
+    $('[data-bind$=".title"]', body).addEventListener('input', (e) => ($('#sheetTitle').textContent = e.target.value || 'مشروع جديد'));
+    $('#addImgs').onclick = async () => {
+      const paths = await pickImages(true, p.title || 'project');
+      paths.forEach((x) => media.push({ type: 'image', src: x }));
+      if (!p.cover && paths[0]) p.cover = paths[0];
+      changed(); renderSheet(); if (paths.length) toast(`اتضافت ${paths.length} صورة ✓`, 'ok');
+    };
+    $('#addVid').onclick = async () => { const x = await pickVideo(p.title || 'video'); if (!x) return; media.push({ type: 'video', src: x }); changed(); renderSheet(); };
+    $('#addLink').onclick = () => {
+      openModal(`<h3>لينك فيديو</h3><label class="f"><span>الصق اللينك</span><input class="in ltr" id="vurl" placeholder="https://youtube.com/watch?v=..."></label>
+        <label class="switch"><span>فيديو طولي (Reel / Short)</span><input type="checkbox" id="vvert"><i></i></label>
+        <p class="hint" style="margin-bottom:14px">بيشتغل مع YouTube و Vimeo و Instagram Reels و Google Drive (الملف لازم يكون Anyone with the link).</p>
+        <div class="row2"><button class="btn" id="vcancel">إلغاء</button><button class="btn btn--p" id="vok">إضافة</button></div>`);
+      $('#vcancel').onclick = closeModal;
+      $('#vok').onclick = () => {
+        const u = $('#vurl').value.trim(); if (!/^https?:\/\//.test(u)) return toast('اللينك لازم يبدأ بـ https://', 'bad');
+        media.push({ type: 'video', src: u, ...($('#vvert').checked ? { vertical: true } : {}) }); closeModal(); changed(); renderSheet();
+      };
+      setTimeout(() => $('#vurl').focus(), 100);
+    };
+    $$('[data-mcover]', body).forEach((b) => b.onclick = () => { p.cover = media[+b.dataset.mcover].src; changed(); renderSheet(); });
+    $$('[data-mdel]', body).forEach((b) => b.onclick = () => {
+      const i = +b.dataset.mdel; const m = media[i];
+      if (!confirm('تمسح الملف ده من المشروع؟')) return;
+      media.splice(i, 1);
+      if (p.cover === m.src) p.cover = (media.find((x) => x.type === 'image') || {}).src || '';
+      if (pending.has(m.src) && !allImages().includes(m.src)) { URL.revokeObjectURL(pending.get(m.src).url); pending.delete(m.src); }
+      changed(); renderSheet();
+    });
+    $$('[data-mmove]', body).forEach((b) => b.onclick = () => {
+      const [i, d] = b.dataset.mmove.split('|').map(Number); const j = i + d;
+      if (j < 0 || j >= media.length) return; [media[i], media[j]] = [media[j], media[i]]; changed(); renderSheet();
+    });
+    $('#delProject').onclick = () => {
+      if (!confirm(`تمسح مشروع "${p.title || 'بدون اسم'}" خالص؟`)) return;
+      content.projects = content.projects.filter((x) => x !== p); isNew = false; curP = null;
+      $('#sheet').classList.remove('on'); document.body.style.overflow = ''; changed(); render(); toast('اتمسح — دوس نشر عشان يتشال من الموقع');
+    };
+  }
+
+  /* ---- general ---- */
+  function vGeneral() {
+    return `<div class="card"><h2>الاسم والتعريف</h2>
+        <div class="row2">${field('الاسم الأول (السطر الأول في الهيرو)', 'site.firstName', { ltr: true })}${field('اسم العيلة (السطر المائل)', 'site.lastName', { ltr: true })}</div>
+        <div class="row2">${field('الاسم الكامل', 'site.name', { ltr: true })}${field('اللوجو (فوق على الشمال)', 'site.logo', { ltr: true })}</div>
+        <div class="row2">${field('المسمى الوظيفي', 'site.role', { ltr: true })}${field('المكان', 'site.location', { ltr: true })}</div>
+        ${toggle('إظهار "متاح للحجز" فوق', 'site.available')}
+        ${field('نص "متاح للحجز"', 'site.availableText', { ltr: true })}
+      </div>
+      <div class="card"><h2>الهيرو (أول شاشة)</h2>
+        ${imgField('صورة الخلفية', 'site.heroImage')}
+        ${field('فيديو خلفية (اختياري — لينك mp4)', 'site.heroVideo', { ltr: true, ph: 'https://.../reel.mp4', hint: 'لو حطيت فيديو mp4 هيشتغل بدل الصورة. ممكن ترفعه من الزرار تحت.' })}
+        <button class="btn btn--sm" id="heroVidUp" style="margin:-6px 0 16px">⬆︎ رفع فيديو للخلفية (أقل من 45MB)</button>
+        ${field('لينك الـ Showreel (زرار Watch Showreel)', 'site.showreelUrl', { ltr: true, hint: 'لو YouTube أو Vimeo هيفتح جوه الموقع. أي لينك تاني هيفتح في صفحة جديدة.' })}
+      </div>
+      <div class="card"><h2>الجملة التعريفية</h2>
+        ${field('النص الكبير بعد الهيرو', 'site.intro', { area: true, ltr: true, hint: 'حط الكلام اللي عايزه يبقى أحمر ومائل بين نجمتين، زي: capturing *authentic moments*' })}
+      </div>`;
+  }
+  binders.general = (m) => {
+    $('#heroVidUp', m).onclick = async () => { const x = await pickVideo('hero'); if (!x) return; content.site.heroVideo = x; changed(); render(); toast('الفيديو جاهز — دوس نشر', 'ok'); };
+  };
+
+  /* ---- about + services ---- */
+  function vAbout() {
+    return `<div class="card"><h2>عنّي</h2>
+        ${imgField('صورتك', 'site.aboutImage')}
+        ${field('النبذة', 'site.aboutText', { area: true, ltr: true, rows: 6 })}
+      </div>
+      ${listEditor('site.services', 'الخدمات', [{ key: 'title', label: 'اسم الخدمة', ltr: true }, { key: 'text', label: 'وصف قصير', ltr: true }, { key: 'image', label: 'صورة (بتظهر لما تقف عليها بالماوس)', img: true }], { title: '', text: '', image: '' }, 'خدمة جديدة')}
+      ${listEditor('site.experience', 'الخبرات', [{ key: 'role', label: 'الوظيفة', ltr: true }, { key: 'place', label: 'المكان', ltr: true }, { key: 'years', label: 'الفترة', ltr: true, ph: '2023 — Present' }], { role: '', place: '', years: '' }, 'خبرة جديدة')}
+      ${listEditor('site.stats', 'الأرقام', [{ key: 'value', label: 'الرقم', type: 'number' }, { key: 'suffix', label: 'بعد الرقم (زي +)', ltr: true }, { key: 'label', label: 'الوصف', ltr: true }], { value: 0, suffix: '+', label: '' }, 'رقم جديد')}`;
+  }
+  /* ---- contact ---- */
+  function vContact() {
+    return `<div class="card"><h2>بيانات التواصل</h2>
+      ${field('الإيميل', 'site.contact.email', { ltr: true, type: 'email' })}
+      <div class="row2">${field('رقم التليفون', 'site.contact.phone', { ltr: true, type: 'tel' })}${field('رقم الواتساب (بكود الدولة)', 'site.contact.whatsapp', { ltr: true, ph: '201090028288', hint: 'من غير + وبكود مصر 20' })}</div>
+      ${field('يوزر إنستجرام', 'site.contact.instagram', { ltr: true, ph: 'eslam_mohamed.3' })}
+      ${field('الجملة الكبيرة في آخر الموقع', 'site.contact.ctaTitle', { ltr: true })}
+      <p class="hint">أي خانة تسيبها فاضية مش هتظهر على الموقع.</p></div>`;
+  }
+  /* ---- categories ---- */
+  function vCats() {
+    const C = content.categories;
+    return `<div class="card"><h2>التصنيفات<small>بتظهر كفلاتر في قسم Archive</small></h2>
+      ${C.map((c, i) => {
+        const used = content.projects.filter((p) => p.category === c.id).length;
+        return `<div class="li-ed" style="display:flex;gap:8px;align-items:center">
+          <input class="in ltr" data-bind="categories.${i}.name" value="${esc(c.name)}" style="flex:1">
+          <span class="chip" style="white-space:nowrap">${used} مشروع</span>
+          <button class="icon-btn" data-lmove="categories|${i}|-1">↑</button><button class="icon-btn" data-lmove="categories|${i}|1">↓</button>
+          <button class="icon-btn" data-cdel="${i}" style="color:#ff6b5b">🗑</button></div>`;
+      }).join('')}
+      <div class="addrow"><input class="in ltr" id="newCat" placeholder="تصنيف جديد، مثلاً Real Estate" style="flex:1"><button class="btn btn--p" id="addCat">إضافة</button></div></div>`;
+  }
+  binders.cats = (m) => {
+    $('#addCat', m).onclick = () => {
+      const n = $('#newCat').value.trim(); if (!n) return;
+      let id = slug(n) || 'cat-' + uid(); while (content.categories.some((c) => c.id === id)) id += '-' + uid();
+      content.categories.push({ id, name: n }); changed(); render(); toast('اتضاف التصنيف ✓', 'ok');
+    };
+    $$('[data-cdel]', m).forEach((b) => b.onclick = () => {
+      const c = content.categories[+b.dataset.cdel]; const used = content.projects.filter((p) => p.category === c.id);
+      if (used.length) return alert(`التصنيف ده عليه ${used.length} مشروع. غيّر تصنيفهم الأول.`);
+      if (!confirm(`تمسح تصنيف "${c.name}"؟`)) return;
+      content.categories.splice(+b.dataset.cdel, 1); changed(); render();
+    });
+  };
+  /* ---- design ---- */
+  function vDesign() {
+    const sw = ['#E2361E', '#FF5A1F', '#D4A373', '#C9A227', '#3E8BFF', '#00B37E', '#B14EFF', '#EDE8DF'];
+    return `<div class="card"><h2>لون الموقع الأساسي</h2>
+      <div class="color"><input type="color" data-bind="site.accent" value="${esc(content.site.accent || '#E2361E')}"><input class="in ltr" data-bind="site.accent" value="${esc(content.site.accent || '')}" style="max-width:140px"></div>
+      <div class="swatches" style="margin-top:12px">${sw.map((c) => `<button data-sw="${c}" style="background:${c}"></button>`).join('')}</div>
+      <p class="hint">اللون ده بيظهر في الكلام المائل والزراير وحاجات تانية كتير.</p></div>
+      <div class="card"><h2>جوجل والسيو</h2>
+      ${field('وصف الموقع في جوجل', 'site.seoDescription', { area: true, ltr: true, rows: 3, hint: 'جملة أو اتنين بيظهروا تحت اسم الموقع في نتايج البحث.' })}
+      ${field('التوقيت (Timezone)', 'site.timezone', { ltr: true, ph: 'Africa/Cairo' })}</div>`;
+  }
+  binders.design = (m) => {
+    $$('[data-sw]', m).forEach((b) => b.onclick = () => { content.site.accent = b.dataset.sw; changed(); render(); });
+  };
+
+  /* ======================= publish ======================= */
+  const blobToB64 = (blob) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = rej; r.readAsDataURL(blob); });
+  const utf8B64 = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach((b) => (bin += String.fromCharCode(b))); return btoa(bin); };
+  function referenced(c) {
+    const set = new Set(); const s = c.site || {};
+    [s.heroImage, s.aboutImage, s.heroVideo, ...(s.services || []).map((x) => x.image)].forEach((p) => p && set.add(p));
+    (c.projects || []).forEach((p) => { p.cover && set.add(p.cover); (p.media || []).forEach((m) => m.src && set.add(m.src)); });
+    return set;
+  }
+  $('#publishBtn').onclick = async () => {
+    const n = changeCount(); if (!n) return;
+    const bad = content.projects.find((p) => !p.title);
+    if (bad) { openProject(bad); return toast('فيه مشروع من غير اسم', 'bad'); }
+    const used = referenced(content);
+    const uploads = [...pending.keys()].filter((p) => used.has(p));
+    const removed = [...referenced(original)].filter((p) => !used.has(p) && /^assets\/(uploads|img)\//.test(p));
+    openModal(`<h3>بنشر التغييرات...</h3><p id="pubStep" class="hint" style="font-size:14px">بجهّز الملفات</p><div class="progress"><i id="pubProg"></i></div>`);
+    const step = (t, pct) => { $('#pubStep').textContent = t; $('#pubProg').style.width = pct + '%'; };
+    const R = `/repos/${CFG.owner}/${CFG.repo}`;
+    try {
+      const ref = await gh(`${R}/git/ref/heads/${CFG.branch}`);
+      const latest = ref.object.sha;
+      const commit = await gh(`${R}/git/commits/${latest}`);
+      const tree = [];
+      for (let i = 0; i < uploads.length; i++) {
+        step(`برفع الملفات ${i + 1} من ${uploads.length}`, 5 + (i / Math.max(uploads.length, 1)) * 75);
+        const b64 = await blobToB64(pending.get(uploads[i]).blob);
+        const blob = await gh(`${R}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+        tree.push({ path: BASE + uploads[i], mode: '100644', type: 'blob', sha: blob.sha });
+      }
+      step('بحفظ المحتوى', 82);
+      const jsonBlob = await gh(`${R}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: utf8B64(JSON.stringify(content, null, 2) + '\n'), encoding: 'base64' }) });
+      tree.push({ path: BASE + 'content.json', mode: '100644', type: 'blob', sha: jsonBlob.sha });
+      removed.forEach((p) => tree.push({ path: BASE + p, mode: '100644', type: 'blob', sha: null }));
+      let newTree;
+      try { newTree = await gh(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree }) }); }
+      catch (e) { // a removed file may not exist anymore — retry without deletions
+        newTree = await gh(`${R}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: commit.tree.sha, tree: tree.filter((t) => t.sha !== null) }) });
+      }
+      step('بعمل النشر', 92);
+      const msg = `Update portfolio from admin (${n} change${n > 1 ? 's' : ''})`;
+      const nc = await gh(`${R}/git/commits`, { method: 'POST', body: JSON.stringify({ message: msg, tree: newTree.sha, parents: [latest] }) });
+      await gh(`${R}/git/refs/heads/${CFG.branch}`, { method: 'PATCH', body: JSON.stringify({ sha: nc.sha }) });
+      step('تم ✓', 100);
+      headSha = nc.sha; original = clone(content);
+      // keep previews working until GitHub serves the new files
+      pending.forEach((v, k) => { if (!used.has(k)) URL.revokeObjectURL(v.url); });
+      pending.clear();
+      localStorage.removeItem(LS + 'draft');
+      changed();
+      $('#modalBox').innerHTML = `<h3>اتنشر ✓</h3><p style="margin-bottom:16px">التغييرات هتظهر على الموقع خلال دقيقة أو اتنين. لو ماظهرتش، اعمل Refresh للصفحة.</p>
+        <div class="row2"><button class="btn" onclick="document.getElementById('modal').classList.remove('on')">تمام</button><a class="btn btn--p" href="${SITE_URL}" target="_blank" rel="noopener">افتح الموقع ↗</a></div>`;
+      render();
+    } catch (e) {
+      $('#modalBox').innerHTML = `<h3>النشر ماتمش ✕</h3><p style="margin-bottom:16px">${e.status === 401 ? 'المفتاح انتهى أو اتلغى. اخرج وادخل بمفتاح جديد.' : e.status === 409 || e.status === 422 ? 'فيه تعديل حصل من مكان تاني. اعمل Refresh وجرب تاني (تعديلاتك محفوظة).' : esc(e.message)}</p><button class="btn btn--block" onclick="document.getElementById('modal').classList.remove('on')">تمام</button>`;
+    }
+  };
+
+  /* ======================= boot ======================= */
+  const saved = localStorage.getItem(LS + 'token') || sessionStorage.getItem(LS + 'token');
+  if (saved) { $('#tokenIn').value = saved; login(saved, !!localStorage.getItem(LS + 'token')); }
+})();
+</script>
+</body>
+</html>
