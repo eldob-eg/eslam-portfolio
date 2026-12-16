@@ -3,170 +3,151 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Eslam Elfaramawy — Photographer &amp; Videographer</title>
-<meta name="description" content="Eslam Elfaramawy — photographer and videographer based in Alexandria, Egypt. Portraits, events, commercial and fitness films.">
-<meta name="theme-color" content="#0a0a0a">
+<title>Eslam Elfaramawy — Reels, Films &amp; Photography</title>
+<meta name="description" content="Eslam Elfaramawy — videographer & photographer in Alexandria, Egypt. Real estate reels, fitness films, portraits and events.">
+<meta name="theme-color" content="#F2EEE5">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Eslam Elfaramawy — Photographer & Videographer">
-<meta property="og:description" content="Portraits, events, commercial and fitness films — Alexandria, Egypt.">
-<meta property="og:image" content="assets/img/p2_5.webp">
+<meta property="og:title" content="Eslam Elfaramawy — Reels that sell">
+<meta property="og:description" content="Real estate reels, fitness films and portraits — Alexandria, Egypt.">
+<meta property="og:image" content="assets/reels/ibrahimia.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23E2361E' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23EDE8DF'/%3E%3C/svg%3E">
-<link rel="preload" href="assets/fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230E0E0E'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23E2361E'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="content.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css">
 </head>
 <body class="is-loading">
 
-<!-- PRELOADER -->
 <div class="loader" id="loader" aria-hidden="true">
-  <div class="loader__top"><span class="loader__name" data-site="name">Eslam Elfaramawy</span><span>Portfolio — ©2026</span></div>
-  <div class="loader__frame" id="loaderFrame"></div>
-  <div class="loader__bottom"><span>Developing</span><span class="loader__count" id="loaderCount">000</span></div>
+  <div class="loader__top"><span data-site="name">Eslam Elfaramawy</span><span>Reels · Films · Photos</span></div>
+  <div><div class="loader__count" id="loaderCount">0</div><div class="loader__bar"><i id="loaderBar"></i></div></div>
 </div>
 
-<!-- CURSOR -->
 <div class="cursor" id="cursor"><span class="cursor__label" id="cursorLabel"></span></div>
 
-<!-- HEADER -->
 <header class="header" id="header">
-  <a href="#top" class="logo" data-link><span class="logo__mark"></span><span data-site="logo">ESLAM</span></a>
+  <a href="#top" class="logo" data-link><i></i><span data-site="logo">ESLAM</span></a>
   <nav class="nav" aria-label="Main">
-    <a href="#work" data-link>Work</a>
+    <a href="#reels" data-link>Reels</a>
+    <a href="#photos" data-link>Photos</a>
     <a href="#services" data-link>Services</a>
     <a href="#about" data-link>About</a>
     <a href="#contact" data-link>Contact</a>
   </nav>
-  <div class="header__right">
-    <span class="status" id="status"><i></i><span data-site="availableText">Available</span></span>
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span></button>
-  </div>
+  <a class="book" id="bookBtn" href="#contact" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Book a shoot</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menu"><span></span><span></span></button>
 </header>
 
 <div class="mobile-menu" id="mobileMenu">
   <nav>
-    <a href="#work" data-link><small>01</small>Work</a>
-    <a href="#services" data-link><small>02</small>Services</a>
-    <a href="#about" data-link><small>03</small>About</a>
-    <a href="#contact" data-link><small>04</small>Contact</a>
+    <a href="#reels" data-link><small>01</small>Reels</a>
+    <a href="#photos" data-link><small>02</small>Photos</a>
+    <a href="#services" data-link><small>03</small>Services</a>
+    <a href="#about" data-link><small>04</small>About</a>
+    <a href="#contact" data-link><small>05</small>Contact</a>
   </nav>
   <div class="mobile-menu__foot" id="mobileFoot"></div>
 </div>
 
 <main id="top">
-  <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="hero__media" id="heroMedia"></div>
-    <div class="hero__shade"></div>
-    <div class="hero__meta">
-      <span data-site="role">Photographer &amp; Videographer</span>
-      <span class="hero__clock"><span data-site="location">Alexandria, Egypt</span> — <time id="clock">--:--</time></span>
+    <div class="hero__meta"><span class="tag" data-site="role">Videographer &amp; Photographer</span><span><b data-site="location">Alexandria, Egypt</b> — <time id="clock">--:--</time></span></div>
+    <div class="hero__stage">
+      <h1 class="hero__title wide" id="heroTitle"><span class="row" id="heroL1"></span><span class="row" id="heroL2"></span></h1>
+      <div class="phones" id="phones"></div>
     </div>
-    <h1 class="hero__title" id="heroTitle">
-      <span class="line"><span class="split" data-site="firstName">Eslam</span></span>
-      <span class="line line--italic"><span class="split" data-site="lastName">Elfaramawy</span></span>
-    </h1>
     <div class="hero__bottom">
-      <p class="hero__lead">Portraits · Events · Commercial · Films</p>
-      <a class="reel-btn magnetic" id="reelBtn" href="#" target="_blank" rel="noopener">
-        <svg viewBox="0 0 120 120" class="reel-btn__ring"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">WATCH SHOWREEL ✦ WATCH SHOWREEL ✦ </textPath></text></svg>
-        <span class="reel-btn__play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
-      </a>
-      <span class="scroll-cue">Scroll<i></i></span>
-    </div>
-  </section>
-
-  <!-- INTRO -->
-  <section class="intro wrap">
-    <span class="eyebrow">( Intro )</span>
-    <p class="intro__text" id="introText"></p>
-  </section>
-
-  <!-- FEATURED (horizontal) -->
-  <section class="featured" id="featured">
-    <div class="featured__pin">
-      <div class="featured__head wrap">
-        <h2 class="section-title">Selected <em>work</em></h2>
-        <span class="featured__count"><span id="featIdx">01</span> / <span id="featTotal">04</span></span>
+      <p class="hero__sub" id="heroSub"></p>
+      <div class="hero__ctas">
+        <a class="btn btn--solid" href="#reels" data-link>Watch the reels ↓</a>
+        <a class="btn" id="heroWa" href="#contact" target="_blank" rel="noopener">WhatsApp</a>
       </div>
-      <div class="featured__track" id="featTrack"></div>
-      <div class="featured__progress wrap"><i id="featBar"></i></div>
     </div>
   </section>
 
-  <!-- ALL WORK -->
-  <section class="work wrap" id="work">
-    <div class="work__head">
-      <h2 class="section-title">Archive<sup id="workCount">07</sup></h2>
-      <div class="filters" id="filters" role="tablist"></div>
+  <div class="band" aria-hidden="true"><div class="band__track" id="band"></div></div>
+
+  <section class="dark">
+    <div class="intro"><span class="tag" style="margin-bottom:28px">What I do</span><p class="intro__text" id="introText"></p></div>
+    <div class="reels" id="reels">
+      <div class="sec-head">
+        <h2 class="sec-title wide">Reels<sup id="reelCount">12</sup></h2>
+        <div class="chips" id="reelChips"></div>
+      </div>
+      <div class="reel-grid" id="reelGrid"></div>
     </div>
-    <div class="work__grid" id="workGrid"></div>
   </section>
 
-  <!-- CLIENT MARQUEE -->
-  <section class="marquee" aria-label="Clients">
-    <div class="marquee__track" id="marquee"></div>
-  </section>
+  <section class="stats" id="stats"></section>
 
-  <!-- SERVICES -->
-  <section class="services wrap" id="services">
-    <div class="services__head">
-      <span class="eyebrow">( Services )</span>
-      <h2 class="section-title">What I <em>do</em></h2>
+  <section class="photos" id="photos">
+    <div class="sec-head">
+      <h2 class="sec-title wide">Photos<sup id="photoCount">07</sup></h2>
+      <div class="chips" id="photoChips"></div>
     </div>
-    <ul class="services__list" id="servicesList"></ul>
-    <div class="services__float" id="servicesFloat"></div>
+    <div class="pgrid" id="photoGrid"></div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="about wrap" id="about">
-    <div class="about__img"><img id="aboutImg" alt="Portrait of Eslam Elfaramawy" loading="lazy"></div>
-    <div class="about__body">
-      <span class="eyebrow">( About )</span>
-      <h2 class="section-title about__title">Behind the <em>lens</em></h2>
+  <section class="services dark" id="services">
+    <div class="sec-head"><h2 class="sec-title wide">Services</h2><span class="tag">From idea to final cut</span></div>
+    <ul class="svc" id="svcList"></ul>
+    <div class="float" id="float"></div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="about__img"><img id="aboutImg" alt="Eslam Elfaramawy" loading="lazy"></div>
+    <div>
+      <span class="tag">About</span>
+      <h2 class="about__name wide"><span data-site="firstName">Eslam</span><br><span class="red" data-site="lastName">Elfaramawy</span></h2>
       <p class="about__text" id="aboutText"></p>
       <ul class="exp" id="expList"></ul>
-      <div class="stats" id="stats"></div>
     </div>
   </section>
 
-  <!-- CONTACT -->
   <section class="contact" id="contact">
-    <div class="wrap">
-      <span class="eyebrow">( Contact )</span>
-      <h2 class="contact__title" id="ctaTitle">Let’s create something worth remembering.</h2>
-      <a class="contact__mail magnetic" id="ctaMail" href="#"><span id="ctaMailText"></span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
-      <div class="contact__grid" id="contactGrid"></div>
+    <span class="tag" style="color:#fff">Contact</span>
+    <h2 class="contact__title wide" id="ctaTitle" style="margin-top:22px"></h2>
+    <div class="contact__ctas">
+      <a class="wa" id="ctaWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.2z"/></svg>Message me on WhatsApp</a>
+      <a class="mail" id="ctaMail" href="#"></a>
     </div>
-    <footer class="footer wrap">
-      <span>© <span id="year"></span> <span data-site="name">Eslam Elfaramawy</span></span>
-      <span class="footer__time"><span data-site="location">Alexandria</span> · <time id="clock2"></time></span>
-      <a href="#top" data-link class="footer__top">Back to top ↑</a>
-    </footer>
+    <div class="contact__grid" id="contactGrid"></div>
+    <footer class="footer"><span>© <span id="year"></span> <span data-site="name">Eslam Elfaramawy</span></span><span><span data-site="location">Alexandria</span> · <time id="clock2"></time></span><a href="#top" data-link>Back to top ↑</a></footer>
+    <div class="giant wide" aria-hidden="true" data-site="logo">ESLAM</div>
   </section>
 </main>
 
-<!-- PROJECT VIEW -->
-<div class="project" id="project" aria-hidden="true">
-  <div class="project__curtain"></div>
-  <div class="project__scroll" id="projectScroll">
-    <button class="project__close magnetic" id="projectClose" aria-label="Close project"><span>Close</span><i>✕</i></button>
-    <div class="project__inner" id="projectInner"></div>
+<!-- reel viewer -->
+<div class="viewer" id="viewer" aria-hidden="true">
+  <div class="viewer__list" id="vList"></div>
+  <span class="viewer__count" id="vCount"></span>
+  <div class="viewer__ui">
+    <button class="vbtn" id="vClose" aria-label="Close">✕</button>
+    <button class="vbtn" id="vMute" aria-label="Sound"></button>
+  </div>
+  <div class="viewer__nav">
+    <button class="vbtn" id="vUp" aria-label="Previous">↑</button>
+    <button class="vbtn" id="vDown" aria-label="Next">↓</button>
   </div>
 </div>
 
-<!-- LIGHTBOX -->
+<!-- project view -->
+<div class="project" id="project" aria-hidden="true">
+  <div class="project__scroll" id="projectScroll">
+    <button class="project__close" id="projectClose">Close ✕</button>
+    <div id="projectInner"></div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox__btn lightbox__close" id="lbClose" aria-label="Close">✕</button>
-  <button class="lightbox__btn lightbox__prev" id="lbPrev" aria-label="Previous">←</button>
+  <button class="vbtn lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="vbtn lb-prev" id="lbPrev" aria-label="Previous">←</button>
   <div class="lightbox__stage" id="lbStage"></div>
-  <button class="lightbox__btn lightbox__next" id="lbNext" aria-label="Next">→</button>
+  <button class="vbtn lb-next" id="lbNext" aria-label="Next">→</button>
   <span class="lightbox__count" id="lbCount"></span>
 </div>
 
 <div class="grain" aria-hidden="true"></div>
-
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>

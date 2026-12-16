@@ -10,11 +10,11 @@
     "available": true,
     "availableText": "Available for bookings — 2026",
     "accent": "#E2361E",
-    "seoDescription": "Eslam Elfaramawy — photographer and videographer based in Alexandria, Egypt. Portraits, events, commercial and fitness films.",
+    "seoDescription": "Eslam Elfaramawy — videographer & photographer in Alexandria, Egypt. Real estate reels, fitness films, portraits and events.",
     "heroImage": "assets/img/p2_5.webp",
     "heroVideo": "",
     "showreelUrl": "https://drive.google.com/drive/folders/1R0hc1tHUzpQCVqmzonPD61PBDXXdgwsd?usp=sharing",
-    "intro": "I’m a visual storyteller capturing *authentic moments* — reels, cinematic films and portraits that turn everyday scenes into something people *remember.*",
+    "intro": "I turn apartments, gyms and people into *scroll-stopping reels* — shot, edited and built to make viewers *call.*",
     "aboutImage": "assets/img/eslam-portrait.webp",
     "aboutText": "Based in Alexandria, I’ve been shooting since 2019 — from concert stages and gym floors to quiet studio portraits. I work with artists, coaches, brands and agencies who want visuals that feel real and look premium. Today I also create content as a media assistant at Rehla Marketing Agency.",
     "experience": [
@@ -36,14 +36,14 @@
     ],
     "stats": [
       {
+        "value": 12,
+        "suffix": "+",
+        "label": "Reels delivered"
+      },
+      {
         "value": 6,
         "suffix": "+",
         "label": "Years behind the lens"
-      },
-      {
-        "value": 4,
-        "suffix": "",
-        "label": "Disciplines"
       },
       {
         "value": 7,
@@ -53,8 +53,18 @@
     ],
     "services": [
       {
+        "title": "Real Estate Reels",
+        "text": "Apartment tours and agent reels with motion graphics, captions and a clear call to action.",
+        "image": "assets/reels/ibrahimia.jpg"
+      },
+      {
+        "title": "Fitness Films",
+        "text": "Gym promos and coach content with weight, energy and rhythm.",
+        "image": "assets/reels/built-to-flex.jpg"
+      },
+      {
         "title": "Portrait Photography",
-        "text": "Personal brand and editorial portraits, styled and lit with intent.",
+        "text": "Personal-brand and editorial portraits, styled and lit with intent.",
         "image": "assets/img/p5_1.webp"
       },
       {
@@ -66,16 +76,6 @@
         "title": "Commercial & Brand",
         "text": "Campaign imagery for creators, coaches and businesses.",
         "image": "assets/img/p10_1.webp"
-      },
-      {
-        "title": "Fitness Films",
-        "text": "Training reels and motivational films with weight and energy.",
-        "image": "assets/img/p7_1.webp"
-      },
-      {
-        "title": "Reels & Social",
-        "text": "Short-form cinematic content built for the feed.",
-        "image": "assets/img/p2_3.webp"
       }
     ],
     "contact": {
@@ -83,10 +83,16 @@
       "phone": "01090028288",
       "whatsapp": "201090028288",
       "instagram": "eslam_mohamed.3",
-      "ctaTitle": "Let’s create something worth remembering."
-    }
+      "ctaTitle": "Let's shoot your next reel."
+    },
+    "heroTitle": "Reels that sell.",
+    "heroSub": "Real estate reels, fitness films and portraits — shot and edited in Alexandria."
   },
   "categories": [
+    {
+      "id": "real-estate",
+      "name": "Real Estate"
+    },
     {
       "id": "portrait",
       "name": "Portrait"
@@ -322,6 +328,140 @@
           "src": "assets/img/p2_11.webp"
         }
       ]
+    }
+  ],
+  "reels": [
+    {
+      "id": "top-floor",
+      "title": "Top Floor",
+      "category": "real-estate",
+      "src": "assets/reels/top-floor.mp4",
+      "poster": "assets/reels/top-floor.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": true,
+      "sound": true
+    },
+    {
+      "id": "stanley-189",
+      "title": "Stanley — 189 m²",
+      "category": "real-estate",
+      "src": "assets/reels/stanley-189.mp4",
+      "poster": "assets/reels/stanley-189.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": true,
+      "sound": true
+    },
+    {
+      "id": "ibrahimia",
+      "title": "The Ibrahimia Catch",
+      "category": "real-estate",
+      "src": "assets/reels/ibrahimia.mp4",
+      "poster": "assets/reels/ibrahimia.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": true,
+      "sound": true
+    },
+    {
+      "id": "murooj-deal",
+      "title": "The Murooj Deal",
+      "category": "real-estate",
+      "src": "assets/reels/murooj-deal.mp4",
+      "poster": "assets/reels/murooj-deal.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
+    },
+    {
+      "id": "toot-ankh-amon",
+      "title": "Toot Ankh Amon",
+      "category": "real-estate",
+      "src": "assets/reels/toot-ankh-amon.mp4",
+      "poster": "assets/reels/toot-ankh-amon.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
+    },
+    {
+      "id": "smouha-townhouse",
+      "title": "Smouha Townhouse",
+      "category": "real-estate",
+      "src": "assets/reels/smouha-townhouse.mp4",
+      "poster": "assets/reels/smouha-townhouse.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": true
+    },
+    {
+      "id": "apartment-tour",
+      "title": "The Apartment Tour",
+      "category": "real-estate",
+      "src": "assets/reels/apartment-tour.mp4",
+      "poster": "assets/reels/apartment-tour.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": true
+    },
+    {
+      "id": "built-to-flex",
+      "title": "Built to Flex",
+      "category": "fitness",
+      "src": "assets/reels/built-to-flex.mp4",
+      "poster": "assets/reels/built-to-flex.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": true,
+      "sound": false
+    },
+    {
+      "id": "sawary",
+      "title": "Sawary",
+      "category": "real-estate",
+      "src": "assets/reels/sawary.mp4",
+      "poster": "assets/reels/sawary.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
+    },
+    {
+      "id": "ten-year-plan",
+      "title": "Ten-Year Plan",
+      "category": "real-estate",
+      "src": "assets/reels/ten-year-plan.mp4",
+      "poster": "assets/reels/ten-year-plan.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
+    },
+    {
+      "id": "buy-or-sell",
+      "title": "Buy or Sell",
+      "category": "real-estate",
+      "src": "assets/reels/buy-or-sell.mp4",
+      "poster": "assets/reels/buy-or-sell.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
+    },
+    {
+      "id": "masa-el-fol",
+      "title": "Masa El Fol",
+      "category": "real-estate",
+      "src": "assets/reels/masa-el-fol.mp4",
+      "poster": "assets/reels/masa-el-fol.jpg",
+      "client": "",
+      "year": "2026",
+      "featured": false,
+      "sound": false
     }
   ]
 }

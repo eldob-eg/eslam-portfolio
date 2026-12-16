@@ -134,7 +134,9 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
 .empty{text-align:center;color:var(--mute);padding:40px 10px}
 .sp{display:inline-block;width:16px;height:16px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:sp .7s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-@media(max-width:560px){.row2{grid-template-columns:1fr}.pitem__a .btn span{display:none}}
+/* reel sheet */
+.reelhead{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:560px){.reelhead{grid-template-columns:1fr}.reelhead>div:first-child{width:200px;margin:0 auto}.row2{grid-template-columns:1fr}.pitem__a .btn span{display:none}}
 </style>
 </head>
 <body>
@@ -171,7 +173,8 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     <button class="icon-btn" id="logoutBtn" title="خروج">⎋</button>
   </header>
   <nav class="tabs" id="tabs">
-    <button class="tab on" data-tab="projects">المشاريع</button>
+    <button class="tab on" data-tab="reels">الريلز</button>
+    <button class="tab" data-tab="projects">مشاريع الصور</button>
     <button class="tab" data-tab="general">الصفحة الرئيسية</button>
     <button class="tab" data-tab="about">عنّي والخدمات</button>
     <button class="tab" data-tab="contact">التواصل</button>
@@ -235,7 +238,8 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
 
   let TOKEN = null, content = null, original = null, headSha = null;
   const pending = new Map(); // path -> {blob, url, size}
-  let tab = 'projects';
+  const published = new Map(); // path -> blob url (keeps previews after publishing)
+  let tab = 'reels';
 
   /* ======================= utils ======================= */
   function toast(msg, kind = '') {
@@ -254,7 +258,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     const ct = r.headers.get('content-type') || '';
     return ct.includes('json') ? r.json() : r.text();
   }
-  const src = (p) => (!p ? '' : pending.has(p) ? pending.get(p).url : /^https?:|^data:|^blob:/.test(p) ? p : RAW(p));
+  const src = (p) => (!p ? '' : pending.has(p) ? pending.get(p).url : published.has(p) ? published.get(p) : /^https?:|^data:|^blob:/.test(p) ? p : RAW(p));
   const getPath = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj);
   const setPath = (obj, path, val) => { const ks = path.split('.'); const last = ks.pop(); const t = ks.reduce((o, k) => (o[k] ??= /^\d+$/.test(k) ? [] : {}), obj); t[last] = val; };
 
@@ -290,7 +294,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
         else localStorage.removeItem(LS + 'draft');
       } catch (e) {}
     }
-    content.site ??= {}; content.site.contact ??= {}; content.categories ??= []; content.projects ??= [];
+    content.site ??= {}; content.site.contact ??= {}; content.categories ??= []; content.projects ??= []; content.reels ??= [];
   }
   $('#loginBtn').onclick = () => { const t = $('#tokenIn').value; if (!t.trim()) return ($('#loginErr').textContent = 'الصق المفتاح الأول'); login(t, $('#rememberIn').checked); };
   $('#tokenIn').addEventListener('keydown', (e) => e.key === 'Enter' && $('#loginBtn').click());
@@ -303,6 +307,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     const a = content, b = original;
     if (JSON.stringify(a.site) !== JSON.stringify(b.site)) n++;
     if (JSON.stringify(a.categories) !== JSON.stringify(b.categories)) n++;
+    if (JSON.stringify(a.reels || []) !== JSON.stringify(b.reels || [])) n++;
     const om = new Map((b.projects || []).map((p) => [p.id, JSON.stringify(p)]));
     a.projects.forEach((p) => { if (om.get(p.id) !== JSON.stringify(p)) n++; om.delete(p.id); });
     n += om.size;
@@ -364,7 +369,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
       const inp = $('#fileVid'); inp.value = '';
       inp.onchange = () => {
         const f = inp.files[0]; if (!f) return resolve(null);
-        if (f.size > 45 * 1024 * 1024) { alert('الفيديو أكبر من 45MB. GitHub مش بيقبل ملفات كبيرة.\nارفعه على YouTube أو Vimeo أو Drive، وحط اللينك بدل الملف.'); return resolve(null); }
+        if (f.size > 45 * 1024 * 1024) { alert('الفيديو أكبر من 45MB.\nصدّره من CapCut بجودة 720p أو 1080p بـ bitrate أقل، أو ارفعه على YouTube وحط اللينك.'); return resolve(null); }
         const ext = (f.name.split('.').pop() || 'mp4').toLowerCase();
         resolve(addPending(f, ext === 'mov' ? 'mov' : ext, hint));
       };
@@ -376,6 +381,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     const s = content.site;
     [s.heroImage, s.aboutImage, ...(s.services || []).map((x) => x.image)].forEach((p) => p && set.add(p));
     content.projects.forEach((p) => { p.cover && set.add(p.cover); (p.media || []).forEach((m) => m.type === 'image' && set.add(m.src)); });
+    (content.reels || []).forEach((r) => r.poster && set.add(r.poster));
     pending.forEach((v, k) => !/\.(mp4|webm|mov)$/.test(k) && set.add(k));
     return [...set];
   }
@@ -465,7 +471,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
   function render() {
     rerender = render;
     const m = $('#main');
-    const views = { projects: vProjects, general: vGeneral, about: vAbout, contact: vContact, cats: vCats, design: vDesign };
+    const views = { reels: vReels, projects: vProjects, general: vGeneral, about: vAbout, contact: vContact, cats: vCats, design: vDesign };
     m.innerHTML = views[tab]();
     bindInputs(m); bindLists(m); (binders[tab] || (() => {}))(m);
     changed();
@@ -500,10 +506,110 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     });
   };
 
+
+  /* ---- reels ---- */
+  function posterFromVideo(url) {
+    return new Promise((resolve) => {
+      const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = url;
+      const fail = setTimeout(() => resolve(null), 12000);
+      v.addEventListener('loadeddata', () => { v.currentTime = Math.min(1.2, (v.duration || 2) / 3); }, { once: true });
+      v.addEventListener('seeked', () => {
+        const c = document.createElement('canvas'); const s = Math.min(1, 720 / v.videoWidth);
+        c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+        c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+        c.toBlob((b) => { clearTimeout(fail); resolve(b); }, 'image/jpeg', .82);
+      }, { once: true });
+      v.load();
+    });
+  }
+  function vReels() {
+    const R = content.reels;
+    return `<div class="card" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap">
+        <div><b style="font-size:17px">الريلز</b><p class="hint" style="margin:0">${R.length} ريل — أول 3 عليهم ★ بيظهروا في أول الصفحة في الموبايلات</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="addReelLink">＋ لينك</button><button class="btn btn--p" id="addReel">＋ ريل جديد</button></div></div>
+      <div class="plist">${R.map((r, i) => `
+        <div class="pitem${r.hidden ? ' is-hidden' : ''}">
+          <div class="ord"><button class="icon-btn" data-rmove="${i}|-1">↑</button><button class="icon-btn" data-rmove="${i}|1">↓</button></div>
+          <img src="${esc(src(r.poster))}" alt="" loading="lazy" style="width:56px;height:96px">
+          <div class="pitem__b"><div class="pitem__t ltr" style="text-align:right">${esc(r.title || 'بدون اسم')}</div>
+            <div class="pitem__m"><span class="chip">${esc(catName(r.category))}</span>${r.sound ? '<span class="chip">🔊 صوت</span>' : '<span class="chip">🔇</span>'}
+            ${r.featured ? '<span class="chip chip--star">★ في الهيرو</span>' : ''}${r.hidden ? '<span class="chip">مخفي</span>' : ''}${pending.has(r.src) ? '<span class="chip" style="color:var(--warn)">جديد</span>' : ''}</div></div>
+          <div class="pitem__a"><button class="btn btn--sm" data-redit="${i}">✎ <span>تعديل</span></button></div>
+        </div>`).join('') || '<p class="empty">مفيش ريلز لسه — دوس "ريل جديد"</p>'}</div>`;
+  }
+  binders.reels = (m) => {
+    $('#addReel', m).onclick = async () => {
+      const path = await pickVideo('reel'); if (!path) return;
+      toast('بعمل صورة غلاف من الفيديو...');
+      const pb = await posterFromVideo(pending.get(path).url);
+      const poster = pb ? addPending(pb, 'jpg', 'reel-poster') : '';
+      const r = { id: 'reel-' + uid(), title: '', category: (content.categories.find((c) => c.id === 'real-estate') || content.categories[0] || {}).id || '', src: path, poster, client: '', year: String(new Date().getFullYear()), featured: false, sound: true };
+      content.reels.unshift(r); changed(); openReel(r, true);
+    };
+    $('#addReelLink', m).onclick = () => {
+      openModal(`<h3>ريل من لينك</h3><label class="f"><span>لينك YouTube Shorts أو Instagram Reel أو Drive</span><input class="in ltr" id="rurl" placeholder="https://..."></label>
+        <p class="hint" style="margin-bottom:14px">هيظهر في الموقع بصورة غلاف، ولما حد يدوس عليه يشتغل من المنصة. الأفضل ترفع الملف نفسه عشان يشتغل لوحده.</p>
+        <div class="row2"><button class="btn" id="rcancel">إلغاء</button><button class="btn btn--p" id="rok">التالي</button></div>`);
+      $('#rcancel').onclick = closeModal;
+      $('#rok').onclick = () => { const u = $('#rurl').value.trim(); if (!/^https?:\/\//.test(u)) return toast('اللينك لازم يبدأ بـ https://', 'bad');
+        const r = { id: 'reel-' + uid(), title: '', category: content.categories[0]?.id || '', src: u, poster: '', client: '', year: String(new Date().getFullYear()), featured: false, sound: true };
+        content.reels.unshift(r); closeModal(); changed(); openReel(r, true); toast('ضيف صورة غلاف للريل ده'); };
+    };
+    $$('[data-redit]', m).forEach((b) => b.onclick = () => openReel(content.reels[+b.dataset.redit]));
+    $$('[data-rmove]', m).forEach((b) => b.onclick = () => { const [i, d] = b.dataset.rmove.split('|').map(Number); const a = content.reels; const j = i + d; if (j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; changed(); render(); });
+  };
+  function openReel(r, fresh = false) {
+    curP = null; isNew = fresh;
+    const draw = () => {
+      rerender = draw;
+      const i = content.reels.indexOf(r), path = `reels.${i}`;
+      const isVid = /\.(mp4|webm|mov|m4v)$/i.test(r.src) || pending.has(r.src);
+      $('#sheetTitle').textContent = r.title || 'ريل جديد';
+      $('#sheetBody').innerHTML = `
+        <div class="card reelhead">
+          <div style="aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000">${isVid ? `<video src="${esc(src(r.src))}" poster="${esc(src(r.poster))}" controls playsinline style="width:100%;height:100%;object-fit:cover" id="rvid"></video>` : `<img src="${esc(src(r.poster))}" style="width:100%;height:100%;object-fit:cover">`}</div>
+          <div>
+            <div class="imgfield" style="margin-bottom:12px"><img src="${esc(src(r.poster))}" alt="" style="width:64px;height:110px"><div class="btns">
+              ${isVid ? '<button class="btn btn--sm" id="grabPoster">📸 خلي اللقطة الحالية الغلاف</button>' : ''}
+              <button class="btn btn--sm" data-upload="${path}.poster">⬆︎ رفع صورة غلاف</button></div></div>
+            ${isVid ? '<button class="btn btn--sm" id="replaceVid">🔁 تغيير ملف الفيديو</button>' : field('اللينك', path + '.src', { ltr: true })}
+          </div>
+        </div>
+        <div class="card"><h2>بيانات الريل</h2>
+          ${field('الاسم (بيظهر على الكارت)', path + '.title', { ltr: true, ph: 'Top Floor' })}
+          <div class="row2">
+            <label class="f"><span>التصنيف</span><select class="in" data-bind="${path}.category">${content.categories.map((c) => `<option value="${esc(c.id)}" ${c.id === r.category ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select></label>
+            ${field('السنة', path + '.year', { ltr: true })}
+          </div>
+          ${field('العميل (اختياري)', path + '.client', { ltr: true })}
+          ${toggle('★ يظهر في الموبايلات اللي في أول الصفحة', path + '.featured')}
+          ${toggle('🔊 الفيديو فيه صوت', path + '.sound')}
+          ${toggle('إخفاء الريل من الموقع', path + '.hidden')}
+        </div>
+        <div class="card"><button class="btn btn--danger btn--block" id="delReel">🗑 امسح الريل ده</button></div>`;
+      const body = $('#sheetBody'); bindInputs(body);
+      const t = $('[data-bind$=".title"]', body); if (t) t.addEventListener('input', (e) => ($('#sheetTitle').textContent = e.target.value || 'ريل جديد'));
+      const gp = $('#grabPoster'); if (gp) gp.onclick = () => {
+        const v = $('#rvid'); if (!v || !v.videoWidth) return toast('شغّل الفيديو واقف على اللقطة الأول', 'bad');
+        const c = document.createElement('canvas'); const s = Math.min(1, 720 / v.videoWidth); c.width = v.videoWidth * s; c.height = v.videoHeight * s;
+        try { c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); c.toBlob((b) => { if (!b) return; r.poster = addPending(b, 'jpg', 'reel-poster'); changed(); draw(); toast('اتغير الغلاف ✓', 'ok'); }, 'image/jpeg', .82); }
+        catch (e) { toast('مقدرتش آخد لقطة من الفيديو ده — ارفع صورة', 'bad'); }
+      };
+      const rv = $('#replaceVid'); if (rv) rv.onclick = async () => { const x = await pickVideo(r.title || 'reel'); if (!x) return; r.src = x; const pb = await posterFromVideo(pending.get(x).url); if (pb) r.poster = addPending(pb, 'jpg', 'reel-poster'); changed(); draw(); };
+      $('#delReel').onclick = () => { if (!confirm(`تمسح الريل "${r.title || 'بدون اسم'}"؟`)) return; content.reels = content.reels.filter((x) => x !== r); isNew = false; $('#sheet').classList.remove('on'); document.body.style.overflow = ''; changed(); render(); toast('اتمسح — دوس نشر'); };
+    };
+    curReel = r; draw(); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; document.body.style.overflow = 'hidden';
+  }
+  let curReel = null;
+
   /* ---- project sheet ---- */
   let curP = null, isNew = false;
   function openProject(p, fresh = false) { curP = p; isNew = fresh; renderSheet(); $('#sheet').classList.add('on'); $('#sheet').scrollTop = 0; document.body.style.overflow = 'hidden'; }
   function closeSheet() {
+    if (curReel) { const r = curReel; curReel = null; $$('#sheetBody video').forEach((v) => v.pause());
+      if (isNew && !r.title && !pending.has(r.src) && !/^https?:/.test(r.src)) content.reels = content.reels.filter((x) => x !== r);
+      if (r.id.startsWith('reel-') && r.title && !(original.reels || []).some((o) => o.id === r.id)) { const sl = slug(r.title); if (sl && !content.reels.some((x) => x !== r && x.id === sl)) r.id = sl; }
+      $('#sheet').classList.remove('on'); document.body.style.overflow = ''; render(); return; }
     if (curP && isNew && !curP.title && !(curP.media || []).length) { content.projects = content.projects.filter((x) => x !== curP); }
     if (curP && curP.title && curP.id.startsWith('project-') && !original.projects?.some((o) => o.id === curP.id)) {
       const s = slug(curP.title); if (s && !content.projects.some((x) => x !== curP && x.id === s)) curP.id = s;
@@ -605,18 +711,16 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
         ${field('نص "متاح للحجز"', 'site.availableText', { ltr: true })}
       </div>
       <div class="card"><h2>الهيرو (أول شاشة)</h2>
-        ${imgField('صورة الخلفية', 'site.heroImage')}
-        ${field('فيديو خلفية (اختياري — لينك mp4)', 'site.heroVideo', { ltr: true, ph: 'https://.../reel.mp4', hint: 'لو حطيت فيديو mp4 هيشتغل بدل الصورة. ممكن ترفعه من الزرار تحت.' })}
-        <button class="btn btn--sm" id="heroVidUp" style="margin:-6px 0 16px">⬆︎ رفع فيديو للخلفية (أقل من 45MB)</button>
-        ${field('لينك الـ Showreel (زرار Watch Showreel)', 'site.showreelUrl', { ltr: true, hint: 'لو YouTube أو Vimeo هيفتح جوه الموقع. أي لينك تاني هيفتح في صفحة جديدة.' })}
+        ${field('العنوان الكبير', 'site.heroTitle', { ltr: true, ph: 'Reels that sell.', hint: 'آخر كلمة بتظهر لوحدها كبيرة باللون الأحمر.' })}
+        ${field('الجملة اللي تحته', 'site.heroSub', { ltr: true, area: true, rows: 2 })}
+        <p class="hint" style="margin-bottom:14px">الموبايلات اللي في الهيرو بتعرض الريلز اللي عليها ★ من تاب "الريلز".</p>
+        ${field('لينك الـ Showreel (اختياري)', 'site.showreelUrl', { ltr: true })}
       </div>
       <div class="card"><h2>الجملة التعريفية</h2>
         ${field('النص الكبير بعد الهيرو', 'site.intro', { area: true, ltr: true, hint: 'حط الكلام اللي عايزه يبقى أحمر ومائل بين نجمتين، زي: capturing *authentic moments*' })}
       </div>`;
   }
-  binders.general = (m) => {
-    $('#heroVidUp', m).onclick = async () => { const x = await pickVideo('hero'); if (!x) return; content.site.heroVideo = x; changed(); render(); toast('الفيديو جاهز — دوس نشر', 'ok'); };
-  };
+
 
   /* ---- about + services ---- */
   function vAbout() {
@@ -686,15 +790,18 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
     const set = new Set(); const s = c.site || {};
     [s.heroImage, s.aboutImage, s.heroVideo, ...(s.services || []).map((x) => x.image)].forEach((p) => p && set.add(p));
     (c.projects || []).forEach((p) => { p.cover && set.add(p.cover); (p.media || []).forEach((m) => m.src && set.add(m.src)); });
+    (c.reels || []).forEach((r) => { r.src && set.add(r.src); r.poster && set.add(r.poster); });
     return set;
   }
   $('#publishBtn').onclick = async () => {
     const n = changeCount(); if (!n) return;
+    const badR = content.reels.find((r) => !r.title);
+    if (badR) { openReel(badR); return toast('فيه ريل من غير اسم', 'bad'); }
     const bad = content.projects.find((p) => !p.title);
     if (bad) { openProject(bad); return toast('فيه مشروع من غير اسم', 'bad'); }
     const used = referenced(content);
     const uploads = [...pending.keys()].filter((p) => used.has(p));
-    const removed = [...referenced(original)].filter((p) => !used.has(p) && /^assets\/(uploads|img)\//.test(p));
+    const removed = [...referenced(original)].filter((p) => !used.has(p) && /^assets\/(uploads|img|reels)\//.test(p));
     openModal(`<h3>بنشر التغييرات...</h3><p id="pubStep" class="hint" style="font-size:14px">بجهّز الملفات</p><div class="progress"><i id="pubProg"></i></div>`);
     const step = (t, pct) => { $('#pubStep').textContent = t; $('#pubProg').style.width = pct + '%'; };
     const R = `/repos/${CFG.owner}/${CFG.repo}`;
@@ -725,7 +832,7 @@ main{max-width:980px;margin:0 auto;padding:6px 18px 140px}
       step('تم ✓', 100);
       headSha = nc.sha; original = clone(content);
       // keep previews working until GitHub serves the new files
-      pending.forEach((v, k) => { if (!used.has(k)) URL.revokeObjectURL(v.url); });
+      pending.forEach((v, k) => { if (!used.has(k)) URL.revokeObjectURL(v.url); else published.set(k, v.url); });
       pending.clear();
       localStorage.removeItem(LS + 'draft');
       changed();
