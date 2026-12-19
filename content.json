@@ -332,6 +332,17 @@
   ],
   "reels": [
     {
+      "id": "gym",
+      "title": "gym",
+      "category": "fitness",
+      "src": "assets/uploads/reel-mxugeffzfia1c.mp4",
+      "poster": "assets/uploads/poster-mxugfgb1z16r7.webp",
+      "client": "seif tamer",
+      "year": "2026",
+      "featured": false,
+      "sound": true
+    },
+    {
       "id": "top-floor",
       "title": "Top Floor",
       "category": "real-estate",
